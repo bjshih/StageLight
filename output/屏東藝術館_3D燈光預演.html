@@ -67,11 +67,41 @@
 <div id="toast"></div>
 
 <div id="header" class="panel">
-  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px;">
+  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px;flex-wrap:wrap;">
     <h1 style="margin:0;">StageLight 導演互動調光工作台 <span id="mode-pill">瀏覽模式</span></h1>
-    <button onclick="openVenueModal()" style="padding:3px 9px;font-size:11.5px;background:#1d4ed8;border-color:#60a5fa;white-space:nowrap;">🏛 切換 / 匯入場館</button>
+    <div style="display:flex;gap:5px;">
+      <button onclick="openScriptModal()" style="padding:3px 9px;font-size:11.5px;background:#7c3aed;border-color:#a78bfa;white-space:nowrap;">📖 匯入劇本編排 Cue</button>
+      <button onclick="openVenueModal()" style="padding:3px 9px;font-size:11.5px;background:#1d4ed8;border-color:#60a5fa;white-space:nowrap;">🏛 切換 / 匯入場館</button>
+    </div>
   </div>
-  <p><span id="venue-name-lbl">屏東藝術館 (Pingtung Performing Arts Hall)</span> | 劇目：《海風信箋》示範劇目 | <span id="rig-stats"></span></p>
+  <p><span id="venue-name-lbl">屏東藝術館 (Pingtung Performing Arts Hall)</span> | 劇目：<span id="proj-title-lbl">《海風信箋》示範劇目</span> | <span id="rig-stats"></span></p>
+</div>
+
+<div id="script-modal-bg" style="position:fixed;inset:0;background:rgba(0,0,0,0.68);z-index:55;display:none;align-items:center;justify-content:center;" onclick="if(event.target===this) closeScriptModal()">
+  <div style="width:660px;max-width:95vw;max-height:90vh;overflow-y:auto;background:#0f172a;border:1px solid #334155;border-radius:12px;padding:16px 18px;box-shadow:0 16px 40px rgba(0,0,0,0.6);">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+      <h2 style="font-size:15px;color:#fff;">📖 匯入劇本自動編排燈光 Cue 精靈</h2>
+      <button onclick="closeScriptModal()" style="padding:2px 8px;">✕</button>
+    </div>
+    <p style="font-size:12px;color:#94a3b8;margin-bottom:10px;">上傳劇本（<code>.txt</code> / <code>.md</code>）或 StageBlock 走位檔（<code>.json</code>），或直接貼上劇本文字，系統會自動切分場次、辨識時空情緒與角色，並生成全套 3D 燈光 Cue 草案。</p>
+    <div class="btn-row" style="margin-bottom:8px;">
+      <input type="text" id="scr-title" value="新劇目草案" placeholder="劇目名稱" style="padding:6px 8px;background:#1e293b;color:#fff;border:1px solid #334155;border-radius:6px;font-size:12px;" />
+      <div style="display:flex;gap:6px;">
+        <button onclick="document.getElementById('script-file-input').click()" style="flex:1;background:#1e293b;">📂 選取 .txt / .json</button>
+        <button onclick="fillSampleScript()" style="background:#334155;">📝 填入範例劇本</button>
+      </div>
+    </div>
+    <input type="file" id="script-file-input" accept=".txt,.md,.json" style="display:none;" onchange="handleScriptFile(this.files[0])" />
+    <textarea id="scr-text" rows="7" placeholder="貼上劇本（支援：第一場、Scene 1、角色名：台詞、清晨/黃昏/暴風夜/獨白/黑燈 等關鍵字）..." style="width:100%;padding:8px;background:#090d16;color:#e2e8f0;border:1px solid #334155;border-radius:6px;font-size:12px;font-family:inherit;resize:vertical;"></textarea>
+    <button onclick="previewParsedScript()" style="width:100%;margin-top:8px;background:#2563eb;border-color:#60a5fa;color:#fff;font-weight:700;padding:8px;">🔍 自動解析並預覽燈光 Cue 草案</button>
+    <div id="scr-preview" style="margin-top:10px;display:none;">
+      <div style="font-size:12px;font-weight:700;color:#38bdf8;margin-bottom:6px;" id="scr-preview-summary"></div>
+      <div style="max-height:200px;overflow-y:auto;border:1px solid #1e293b;border-radius:6px;">
+        <table style="width:100%;border-collapse:collapse;font-size:11.5px;text-align:left;" id="scr-preview-table"></table>
+      </div>
+      <button onclick="applyParsedScript()" class="primary" style="margin-top:10px;">✨ 套用至 3D 舞台並生成燈光 Cue</button>
+    </div>
+  </div>
 </div>
 
 <div id="venue-modal-bg" onclick="if(event.target===this) closeVenueModal()">
@@ -1817,6 +1847,264 @@ window.applyQuickVenueWizard = () => {
   rebuildStageForVenue(wizVenue);
   closeVenueModal();
   showToast(`✨ 已建立快速場館：${name} (${pw}m × ${sd}m, ${bars} 燈桿)`);
+};
+
+// Script-to-Cue Wizard (Pure Client-Side Parser)
+let pendingParsedScript = null;
+
+window.openScriptModal = () => { document.getElementById('script-modal-bg').style.display = 'flex'; };
+window.closeScriptModal = () => { document.getElementById('script-modal-bg').style.display = 'none'; };
+
+window.fillSampleScript = () => {
+  document.getElementById('scr-title').value = '《月光車站》試排本';
+  document.getElementById('scr-text').value = [
+    '第一場：清晨月台',
+    '（天微亮，薄霧散開）',
+    '小安：早班車還有十分鐘進站。',
+    '阿哲：你昨晚沒睡嗎？',
+    '',
+    '第二場：正午市集廣場',
+    '（陽光普照，人聲鼎沸，大家熱鬧交談）',
+    '小安：今天的客人好多！',
+    '老闆：快把貨搬出來！',
+    '',
+    '第三場：黃昏告別',
+    '（夕陽西下，天色轉為橘紅，離別時刻）',
+    '阿哲：這班車開走後，我明年才會回來。',
+    '小安：我會在這裡等你。',
+    '',
+    '第四場：暴風夜獨白',
+    '（深夜雷聲大作，閃電交加，小安獨自站在雨中追光下）',
+    '小安：不管風雨多大，我都不會放棄！',
+    '',
+    '第五場：劇終黑燈',
+    '（音樂收尾，全場暗燈）'
+  ].join('\n');
+  previewParsedScript();
+};
+
+window.handleScriptFile = async (file) => {
+  if (!file) return;
+  const txt = await file.text();
+  document.getElementById('scr-title').value = file.name.replace(/\.[^.]+$/, '');
+  document.getElementById('scr-text').value = txt;
+  previewParsedScript();
+};
+
+function analyzeMoodFromText(text) {
+  let mood = 'bright_cheerful', timeOfDay = 'noon', cycColor = '#7dd3fc', fadeInSec = 2.5, fx = 'none';
+  let specials = [];
+  if (/黑燈|暗燈|劇終|結束|blackout/i.test(text)) {
+    return { mood: 'blackout', timeOfDay: 'blackout', cycColor: '#05070b', fadeInSec: 0.5, fx: 'none', specials: ['blackout'] };
+  }
+  if (/清晨|黎明|早上|微亮|dawn|morning/i.test(text)) {
+    mood = 'hopeful_cool_warm'; timeOfDay = 'dawn'; cycColor = '#3b6998'; fadeInSec = 4.0;
+  } else if (/黃昏|夕陽|傍晚|告別|落日|sunset/i.test(text)) {
+    mood = 'romantic_warm'; timeOfDay = 'sunset'; cycColor = '#ea580c'; fadeInSec = 5.0; specials.push('center_front_special');
+  } else if (/夜|深夜|暴風|雷|雨|恐懼|緊張|暗|night|storm/i.test(text)) {
+    mood = 'dramatic_tense'; timeOfDay = 'night'; cycColor = '#1e293b'; fadeInSec = 1.5;
+  } else if (/謝幕|大團圓|重逢|歡慶|finale/i.test(text)) {
+    mood = 'warm_finale'; timeOfDay = 'morning'; cycColor = '#f59e0b'; fadeInSec = 3.0;
+  }
+  if (/雷|閃電|lightning/i.test(text)) fx = 'lightning';
+  else if (/燭光|火光|蠟燭|flicker/i.test(text)) fx = 'flicker';
+  else if (/海浪|潮汐|呼吸|wave/i.test(text)) fx = 'wave';
+  if (/獨白|追光|聚光|solo|spotlight/i.test(text)) specials.push('followspot');
+  return { mood, timeOfDay, cycColor, fadeInSec, fx, specials };
+}
+
+function buildCuesFromBlocking(blockingObj) {
+  const areas = DATA.plot.actingAreas || [
+    { id: 'DSR', x: -3.6, z: -1.5 }, { id: 'DSC', x: 0, z: -1.5 }, { id: 'DSL', x: 3.6, z: -1.5 },
+    { id: 'CSR', x: -3.6, z: -3.8 }, { id: 'CS', x: 0, z: -3.8 }, { id: 'CSL', x: 3.6, z: -3.8 },
+    { id: 'USR', x: -3.6, z: -6.0 }, { id: 'USC', x: 0, z: -6.0 }, { id: 'USL', x: 3.6, z: -6.0 }
+  ];
+  return {
+    projectTitle: blockingObj.projectTitle,
+    cues: blockingObj.cues.map(bc => {
+      const mood = bc.mood || 'bright_cheerful';
+      const specials = bc.specials || [];
+      const channels = {};
+      if (specials.includes('blackout') || mood === 'blackout') {
+        DATA.plot.fixtures.forEach(f => channels[String(f.channel)] = 0);
+        return {
+          cueId: bc.id, blockingCueId: bc.id, scene: bc.scene, triggerLine: bc.triggerLine || '',
+          mood, timeOfDay: bc.timeOfDay || 'blackout', fadeInSec: bc.fadeInSec ?? 0.5, fadeOutSec: bc.fadeOutSec ?? 0.5,
+          cycColor: bc.cycColor || '#05070b', ambientLevel: 0.02, followSpotTarget: null, fx: 'none', channels
+        };
+      }
+      const activeAreas = new Set();
+      (bc.actors || []).forEach(act => {
+        let best = areas[0], bestD = 1e9;
+        areas.forEach(a => {
+          const d = (a.x - act.x) ** 2 + (a.z - act.z) ** 2;
+          if (d < bestD) { bestD = d; best = a; }
+        });
+        activeAreas.add(best.id);
+      });
+      let warm = 80, cool = 65, back = 60, side = 45, amb = 0.25;
+      if (mood === 'hopeful_cool_warm') { warm = 65; cool = 80; back = 55; side = 40; amb = 0.20; }
+      else if (mood === 'bright_cheerful') { warm = 90; cool = 85; back = 70; side = 55; amb = 0.35; }
+      else if (mood === 'romantic_warm') { warm = 85; cool = 35; back = 80; side = 75; amb = 0.18; }
+      else if (mood === 'dramatic_tense') { warm = 20; cool = 45; back = 75; side = 85; amb = 0.10; }
+      else if (mood === 'warm_finale') { warm = 95; cool = 80; back = 85; side = 70; amb = 0.38; }
+
+      const hex = (bc.cycColor || '#3b6998').replace('#', '');
+      const cr = parseInt(hex.slice(0, 2), 16) / 255, cg = parseInt(hex.slice(2, 4), 16) / 255, cb = parseInt(hex.slice(4, 6), 16) / 255;
+
+      DATA.plot.fixtures.forEach(f => {
+        const ch = String(f.channel);
+        const inA = activeAreas.has(f.targetArea);
+        if (f.system === 'front_warm') channels[ch] = inA ? warm : (mood === 'bright_cheerful' ? 25 : 0);
+        else if (f.system === 'front_cool') channels[ch] = inA ? cool : (mood === 'bright_cheerful' ? 25 : 0);
+        else if (f.system === 'backlight') channels[ch] = inA ? back : 15;
+        else if (f.system === 'sidelight') channels[ch] = side;
+        else if (f.system === 'cyc') {
+          if (f.gel === 'R26') channels[ch] = Math.round(cr * 100);
+          else if (f.gel === 'R124') channels[ch] = Math.round(cg * 100);
+          else if (f.gel === 'R80') channels[ch] = Math.round(cb * 100);
+          else channels[ch] = Math.round(Math.max(0, (cr + cg - cb) * 0.5) * 100);
+        } else if (f.system === 'special') channels[ch] = specials.includes('center_front_special') ? 95 : 0;
+        else if (f.system === 'followspot') channels[ch] = specials.includes('followspot') ? 100 : 0;
+      });
+      return {
+        cueId: bc.id, blockingCueId: bc.id, scene: bc.scene, triggerLine: bc.triggerLine || '',
+        mood, timeOfDay: bc.timeOfDay || '', fadeInSec: bc.fadeInSec ?? 3.0, fadeOutSec: bc.fadeOutSec ?? 3.0,
+        cycColor: bc.cycColor || '#3b6998', ambientLevel: amb, followSpotTarget: bc.followSpotTarget || null,
+        fx: bc.fx || 'none', channels
+      };
+    })
+  };
+}
+
+window.previewParsedScript = () => {
+  const raw = document.getElementById('scr-text').value.trim();
+  const title = document.getElementById('scr-title').value.trim() || '未命名劇目';
+  if (!raw) { showToast('請先輸入或上傳劇本內容'); return; }
+
+  let blockingObj = null;
+  if (raw.startsWith('{')) {
+    try {
+      const j = JSON.parse(raw);
+      if (j.cues && Array.isArray(j.cues)) {
+        blockingObj = {
+          projectTitle: j.projectTitle || title,
+          venueId: DATA.venue.venueId,
+          characters: j.characters || [{ name: '主角', color: '#38bdf8', height: 1.72 }],
+          cues: j.cues.map((c, idx) => {
+            const a = analyzeMoodFromText(`${c.scene || ''} ${c.note || ''} ${c.triggerLine || ''}`);
+            return {
+              ...c, id: c.id || `Q${idx + 1}`, scene: c.scene || `場次 ${idx + 1}`,
+              mood: c.mood || a.mood, timeOfDay: c.timeOfDay || a.timeOfDay,
+              cycColor: c.cycColor || a.cycColor, fadeInSec: c.fadeInSec ?? a.fadeInSec,
+              fx: c.fx || a.fx, specials: c.specials || a.specials,
+              followSpotTarget: c.followSpotTarget || (a.specials.includes('followspot') && c.actors?.[0]?.name) || null
+            };
+          })
+        };
+      }
+    } catch (_) {}
+  }
+
+  if (!blockingObj) {
+    const lines = raw.split(/\r?\n/);
+    const chunks = [];
+    let cur = null;
+    const headerRe = /^(第[一二三四五六七八九十百0-9]+[場幕節]|Scene\s*\d+|ACT\s*\d+|【.+】|===.+===)/i;
+    lines.forEach(line => {
+      const t = line.trim();
+      if (!t) return;
+      if (headerRe.test(t)) {
+        if (cur) chunks.push(cur);
+        cur = { scene: t.replace(/^===|===$/g, '').trim(), lines: [] };
+      } else {
+        if (!cur) cur = { scene: '第一場', lines: [] };
+        cur.lines.push(t);
+      }
+    });
+    if (cur) chunks.push(cur);
+    if (chunks.length === 0) chunks.push({ scene: '第一場', lines: [raw] });
+
+    const charPalette = ['#38bdf8', '#f472b6', '#f59e0b', '#34d399', '#c084fc', '#fb7185'];
+    const charSet = new Map();
+    const parsedCues = chunks.map((ch, idx) => {
+      const fullTxt = ch.scene + ' ' + ch.lines.join(' ');
+      const info = analyzeMoodFromText(fullTxt);
+      const sceneChars = [];
+      ch.lines.forEach(l => {
+        const m = l.match(/^([^：:（）()](1, 8))[：:]/);
+        if (m) {
+          const cname = m[1].trim();
+          if (!charSet.has(cname)) charSet.set(cname, { name: cname, color: charPalette[charSet.size % charPalette.length], height: 1.70 });
+          if (!sceneChars.includes(cname)) sceneChars.push(cname);
+        }
+      });
+      const actors = info.mood === 'blackout' ? [] : sceneChars.map((nm, ai) => {
+        const xOff = (ai - (sceneChars.length - 1) / 2) * 2.2;
+        return { name: nm, x: Number(xOff.toFixed(2)), z: -2.2 - (ai % 2) * 1.2, facing: 0, pose: 'stand' };
+      });
+      return {
+        id: `Q${idx + 1}`, scene: ch.scene, triggerLine: ch.lines[0] || ch.scene,
+        mood: info.mood, timeOfDay: info.timeOfDay, fadeInSec: info.fadeInSec, fadeOutSec: info.fadeInSec,
+        cycColor: info.cycColor, fx: info.fx, specials: info.specials,
+        followSpotTarget: (info.specials.includes('followspot') && actors[0]) ? actors[0].name : null,
+        props: [], actors
+      };
+    });
+    if (charSet.size === 0) charSet.set('演員A', { name: '演員A', color: '#38bdf8', height: 1.72 });
+    blockingObj = { projectTitle: title, venueId: DATA.venue.venueId, characters: Array.from(charSet.values()), cues: parsedCues };
+  }
+
+  pendingParsedScript = { blocking: blockingObj, cues: buildCuesFromBlocking(blockingObj) };
+  document.getElementById('scr-preview-summary').textContent = `偵測到 ${blockingObj.cues.length} 個場次 Cue、${blockingObj.characters.length} 位角色：`;
+  const rows = blockingObj.cues.map(c => `
+    <tr style="border-top:1px solid #1e293b;">
+      <td style="padding:5px 8px;font-weight:700;color:#60a5fa;">${c.id}</td>
+      <td style="padding:5px 8px;">${c.scene}</td>
+      <td style="padding:5px 8px;">${c.mood}</td>
+      <td style="padding:5px 8px;"><span style="display:inline-block;width:12px;height:12px;background:${c.cycColor};border-radius:3px;vertical-align:middle;"></span> ${c.cycColor}</td>
+      <td style="padding:5px 8px;">${c.fx || 'none'}</td>
+      <td style="padding:5px 8px;">${(c.actors || []).map(a => a.name).join(', ') || '-'}</td>
+    </tr>`).join('');
+  document.getElementById('scr-preview-table').innerHTML = `<thead style="background:#1e293b;color:#94a3b8;"><tr><th style="padding:5px 8px;">Cue</th><th style="padding:5px 8px;">場次</th><th style="padding:5px 8px;">氛圍</th><th style="padding:5px 8px;">天幕</th><th style="padding:5px 8px;">FX</th><th style="padding:5px 8px;">角色</th></tr></thead><tbody>${rows}</tbody>`;
+  document.getElementById('scr-preview').style.display = 'block';
+};
+
+window.applyParsedScript = () => {
+  if (!pendingParsedScript) return;
+  pushUndo();
+  DATA.blocking = pendingParsedScript.blocking;
+  DATA.cues = pendingParsedScript.cues;
+  document.getElementById('proj-title-lbl').textContent = DATA.blocking.projectTitle;
+
+  // Rebuild actor meshes
+  Object.values(actorMeshes).forEach(m => scene.remove(m));
+  for (const k in actorMeshes) delete actorMeshes[k];
+  DATA.blocking.characters.forEach(c => {
+    const grp = new THREE.Group();
+    const body = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.25, c.height - 0.3, 12), new THREE.MeshStandardMaterial({ color: c.color }));
+    body.position.y = (c.height - 0.3) / 2; body.castShadow = true;
+    const head = new THREE.Mesh(new THREE.SphereGeometry(0.15, 12, 12), new THREE.MeshStandardMaterial({ color: 0xfde68a }));
+    head.position.y = c.height - 0.15;
+    grp.add(body, head); grp.visible = false; scene.add(grp);
+    actorMeshes[c.name] = grp;
+  });
+
+  // Rebuild FollowSpot selector & Cue List UI
+  fsSelect.innerHTML = '<option value="">(不鎖定)</option>' +
+    DATA.blocking.characters.map(c => `<option value="${c.name}">${c.name}</option>`).join('');
+  cueListEl.innerHTML = '';
+  DATA.cues.cues.forEach((c, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'cue-btn';
+    btn.textContent = `${c.cueId} — ${c.scene}`;
+    btn.onclick = () => applyCue(i);
+    cueListEl.appendChild(btn);
+  });
+
+  closeScriptModal();
+  applyCue(0);
+  showToast(`✨ 已套用《${DATA.blocking.projectTitle}》，自動編排 ${DATA.cues.cues.length} 個燈光 Cue！`, 5000);
 };
 
 updateStats();

@@ -1,0 +1,132 @@
+{
+  "projectTitle": "《海風信箋》示範劇目",
+  "venueId": "pingtung_art_hall",
+  "characters": [
+    { "name": "阿海", "color": "#38bdf8", "height": 1.76 },
+    { "name": "小晴", "color": "#f472b6", "height": 1.64 },
+    { "name": "老船長", "color": "#f59e0b", "height": 1.72 }
+  ],
+  "cues": [
+    {
+      "id": "Q1",
+      "scene": "第一場：漁港清晨",
+      "song": "序曲 — 潮汐",
+      "timeOfDay": "dawn",
+      "mood": "hopeful_cool_warm",
+      "triggerLine": "（幕啟，海風聲漸強，天微亮）阿海提著燈籠走上棧橋。",
+      "fadeInSec": 4.0,
+      "fadeOutSec": 4.0,
+      "cycColor": "#3b6998",
+      "curtains": { "mainOpen": true, "travelOpen": true },
+      "specials": [],
+      "note": "清晨冷藍天幕搭配暖色低角度晨光",
+      "props": [
+        { "name": "木棧橋平台", "x": -1.5, "z": -3.2, "w": 3.2, "h": 0.45, "d": 1.8, "color": "#78553a", "rotY": 0 },
+        { "name": "舊木箱", "x": 2.8, "z": -2.4, "w": 0.8, "h": 0.6, "d": 0.8, "color": "#926b4a", "rotY": 0.2 }
+      ],
+      "actors": [
+        { "name": "阿海", "x": -1.2, "z": -2.5, "facing": 0.3, "pose": "stand" },
+        { "name": "老船長", "x": 2.6, "z": -2.0, "facing": -0.6, "pose": "sit" }
+      ]
+    },
+    {
+      "id": "Q2",
+      "scene": "第二場：正午市集",
+      "song": "漁村喧鬧",
+      "timeOfDay": "noon",
+      "mood": "bright_cheerful",
+      "triggerLine": "小晴：「今天的第一批魚貨進港囉！」",
+      "fadeInSec": 2.5,
+      "fadeOutSec": 2.5,
+      "cycColor": "#7dd3fc",
+      "curtains": { "mainOpen": true, "travelOpen": true },
+      "specials": [],
+      "note": "全場明亮均勻日景，雙正面光全開",
+      "props": [
+        { "name": "木棧橋平台", "x": -1.5, "z": -3.2, "w": 3.2, "h": 0.45, "d": 1.8, "color": "#78553a", "rotY": 0 },
+        { "name": "舊木箱", "x": 2.8, "z": -2.4, "w": 0.8, "h": 0.6, "d": 0.8, "color": "#926b4a", "rotY": 0.2 }
+      ],
+      "actors": [
+        { "name": "阿海", "x": 0.0, "z": -1.8, "facing": 0.0, "pose": "stand" },
+        { "name": "小晴", "x": -3.2, "z": -2.0, "facing": 0.5, "pose": "stand" },
+        { "name": "老船長", "x": 3.4, "z": -2.5, "facing": -0.4, "pose": "stand" }
+      ]
+    },
+    {
+      "id": "Q3",
+      "scene": "第三場：黃昏告別",
+      "song": "夕陽餘暉",
+      "timeOfDay": "sunset",
+      "mood": "romantic_warm",
+      "triggerLine": "小晴：「這封信，等你回來再一起拆開。」",
+      "fadeInSec": 5.0,
+      "fadeOutSec": 5.0,
+      "cycColor": "#ea580c",
+      "curtains": { "mainOpen": true, "travelOpen": true },
+      "specials": ["center_front_special"],
+      "note": "暖橘夕陽逆光與側光強化人物輪廓",
+      "props": [
+        { "name": "木棧橋平台", "x": -1.5, "z": -3.2, "w": 3.2, "h": 0.45, "d": 1.8, "color": "#78553a", "rotY": 0 }
+      ],
+      "actors": [
+        { "name": "阿海", "x": -0.6, "z": -1.6, "facing": 1.2, "pose": "stand" },
+        { "name": "小晴", "x": 0.7, "z": -1.6, "facing": -1.2, "pose": "stand" }
+      ]
+    },
+    {
+      "id": "Q4",
+      "scene": "第四場：暴風夜獨白",
+      "song": "怒海",
+      "timeOfDay": "night",
+      "mood": "dramatic_tense",
+      "triggerLine": "（雷聲大作）阿海：「船不能在這裡停下！」",
+      "fadeInSec": 1.5,
+      "fadeOutSec": 2.0,
+      "cycColor": "#1e293b",
+      "curtains": { "mainOpen": true, "travelOpen": false },
+      "specials": ["followspot"],
+      "followSpotTarget": "阿海",
+      "note": "壓低環境光，冷藍側光與追蹤燈鎖定阿海",
+      "props": [],
+      "actors": [
+        { "name": "阿海", "x": 0.0, "z": -3.5, "facing": 0.0, "pose": "kneel" }
+      ]
+    },
+    {
+      "id": "Q5",
+      "scene": "第五場：重逢與謝幕",
+      "song": "海風信箋",
+      "timeOfDay": "morning",
+      "mood": "warm_finale",
+      "triggerLine": "全體演員步入前舞台向觀眾致意。",
+      "fadeInSec": 3.0,
+      "fadeOutSec": 4.0,
+      "cycColor": "#f59e0b",
+      "curtains": { "mainOpen": true, "travelOpen": true },
+      "specials": [],
+      "note": "前舞台全亮暖白光，天幕金黃",
+      "props": [],
+      "actors": [
+        { "name": "小晴", "x": -2.2, "z": -1.0, "facing": 0.0, "pose": "stand" },
+        { "name": "阿海", "x": 0.0, "z": -0.8, "facing": 0.0, "pose": "stand" },
+        { "name": "老船長", "x": 2.2, "z": -1.0, "facing": 0.0, "pose": "stand" }
+      ]
+    },
+    {
+      "id": "Q6",
+      "scene": "劇終黑燈",
+      "song": "",
+      "timeOfDay": "blackout",
+      "mood": "blackout",
+      "triggerLine": "（音樂收尾，全場暗燈）",
+      "fadeInSec": 0.5,
+      "fadeOutSec": 0.5,
+      "cycColor": "#05070b",
+      "curtains": { "mainOpen": false, "travelOpen": false },
+      "specials": ["blackout"],
+      "note": "Blackout",
+      "props": [],
+      "actors": []
+    }
+  ]
+}

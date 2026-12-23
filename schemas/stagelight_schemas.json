@@ -1,0 +1,149 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "StageLight Unified Data Schemas",
+  "description": "Standard schemas for venue lighting specs, auto-generated lighting plots, and script-driven lighting cues, aligned 1:1 with StageBlock coordinates (1 unit = 1m, origin at PL x CL floor).",
+  "definitions": {
+    "CoordinateSystem": {
+      "type": "object",
+      "description": "X: +Stage Left (SL) / -Stage Right (SR); Y: height above stage floor (m); Z: +Audience (FOH) / -Upstage (US), PL = 0."
+    },
+    "VenueLightingSpec": {
+      "type": "object",
+      "required": ["venueId", "venueName", "stage", "console", "dimmers", "positions", "inventory"],
+      "properties": {
+        "venueId": { "type": "string" },
+        "venueName": { "type": "string" },
+        "sourceDoc": { "type": "string" },
+        "stage": {
+          "type": "object",
+          "properties": {
+            "prosceniumWidthM": { "type": "number" },
+            "prosceniumHeightM": { "type": "number" },
+            "stageWidthM": { "type": "number" },
+            "stageDepthM": { "type": "number" },
+            "apronDepthM": { "type": "number" },
+            "gridHeightM": { "type": "number" }
+          }
+        },
+        "console": { "type": "object" },
+        "dimmers": { "type": "object" },
+        "positions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "name", "type", "z", "y", "lengthM", "circuits"],
+            "properties": {
+              "id": { "type": "string" },
+              "name": { "type": "string" },
+              "type": { "enum": ["foh_catwalk", "box_boom", "electric_batten", "side_boom", "floor_pocket", "followspot_booth"] },
+              "x": { "type": "number" },
+              "z": { "type": "number" },
+              "y": { "type": "number" },
+              "lengthM": { "type": "number" },
+              "maxLoadKg": { "type": "number" },
+              "circuits": { "type": "array", "items": { "type": "integer" } },
+              "dmxPorts": { "type": "integer" },
+              "directPower": { "type": "string" }
+            }
+          }
+        },
+        "inventory": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "model", "category", "wattage", "beamAngleDeg", "weightKg", "totalQty"],
+            "properties": {
+              "id": { "type": "string" },
+              "model": { "type": "string" },
+              "category": { "enum": ["profile", "fresnel", "par", "cyc", "led_wash", "moving_head", "followspot"] },
+              "wattage": { "type": "integer" },
+              "voltage": { "type": "integer" },
+              "beamAngleDeg": { "type": "number" },
+              "fieldAngleDeg": { "type": "number" },
+              "weightKg": { "type": "number" },
+              "dmxChannels": { "type": "integer" },
+              "gelFrameSize": { "type": "string" },
+              "totalQty": { "type": "integer" },
+              "defaultPosition": { "type": "string" },
+              "notes": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "LightingPlot": {
+      "type": "object",
+      "required": ["venueId", "projectTitle", "actingAreas", "fixtures", "audit"],
+      "properties": {
+        "venueId": { "type": "string" },
+        "projectTitle": { "type": "string" },
+        "actingAreas": { "type": "array" },
+        "fixtures": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["channel", "positionId", "x", "y", "z", "fixtureId", "purpose", "targetArea", "dimmer", "dmxUniverse", "dmxAddress", "gel"],
+            "properties": {
+              "channel": { "type": "integer" },
+              "unitNumber": { "type": "integer" },
+              "positionId": { "type": "string" },
+              "x": { "type": "number" },
+              "y": { "type": "number" },
+              "z": { "type": "number" },
+              "fixtureId": { "type": "string" },
+              "model": { "type": "string" },
+              "wattage": { "type": "integer" },
+              "weightKg": { "type": "number" },
+              "purpose": { "type": "string" },
+              "system": { "enum": ["front_warm", "front_cool", "backlight", "sidelight", "cyc", "special", "followspot"] },
+              "targetArea": { "type": "string" },
+              "targetPos": { "type": "array", "items": { "type": "number" } },
+              "throwDistanceM": { "type": "number" },
+              "dimmer": { "type": "integer" },
+              "phase": { "enum": ["R", "S", "T"] },
+              "dmxUniverse": { "type": "integer" },
+              "dmxAddress": { "type": "integer" },
+              "dmxFootprint": { "type": "integer" },
+              "gel": { "type": "string" },
+              "gelHex": { "type": "string" },
+              "gobo": { "type": "string" },
+              "isRental": { "type": "boolean" }
+            }
+          }
+        },
+        "audit": { "type": "object" }
+      }
+    },
+    "LightingCues": {
+      "type": "object",
+      "required": ["projectTitle", "cues"],
+      "properties": {
+        "projectTitle": { "type": "string" },
+        "cues": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["cueId", "scene", "fadeInSec", "fadeOutSec", "channels"],
+            "properties": {
+              "cueId": { "type": "string" },
+              "blockingCueId": { "type": "string" },
+              "scene": { "type": "string" },
+              "triggerLine": { "type": "string" },
+              "mood": { "type": "string" },
+              "timeOfDay": { "type": "string" },
+              "fadeInSec": { "type": "number" },
+              "fadeOutSec": { "type": "number" },
+              "cycColor": { "type": "string" },
+              "ambientLevel": { "type": "number" },
+              "followSpotTarget": { "type": ["string", "null"] },
+              "channels": {
+                "type": "object",
+                "description": "Map of channel number (string) to intensity 0-100"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

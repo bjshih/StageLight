@@ -1,0 +1,42 @@
+﻿CHANNEL,ADDRESS,FIXTURE_TYPE,LABEL,GEL,POSITION
+1,1/21,ETC Source Four Leko 10°,DSR 正面暖光 (McCandless Warm),R02,CW2
+2,1/22,ETC Source Four Leko 10°,DSR 正面冷光 (McCandless Cool),L201,CW2
+3,1/23,ETC Source Four Leko 10°,DSC 正面暖光 (McCandless Warm),R02,CW2
+4,1/24,ETC Source Four Leko 10°,DSC 正面冷光 (McCandless Cool),L201,CW2
+5,1/25,ETC Source Four Leko 10°,DSL 正面暖光 (McCandless Warm),R02,CW2
+6,1/26,ETC Source Four Leko 10°,DSL 正面冷光 (McCandless Cool),L201,CW2
+7,1/27,PAR 64 Narrow 1000W,CSR 正面暖光,R02,CW1
+8,1/28,PAR 64 Narrow 1000W,CSR 正面冷光,L201,CW1
+9,1/29,PAR 64 Narrow 1000W,CS 正面暖光,R02,CW1
+10,1/30,PAR 64 Narrow 1000W,CS 正面冷光,L201,CW1
+11,1/31,PAR 64 Narrow 1000W,CSL 正面暖光,R02,CW1
+12,1/32,PAR 64 Narrow 1000W,CSL 正面冷光,L201,CW1
+13,1/33,ETC Source Four Leko 19°,USR 內區正面暖光,R02,LX1
+14,1/34,ETC Source Four Leko 19°,USR 內區正面冷光,L201,LX1
+15,1/35,ETC Source Four Leko 19°,USC 內區正面暖光,R02,LX1
+16,1/36,ETC Source Four Leko 19°,USC 內區正面冷光,L201,LX1
+17,1/37,ETC Source Four Leko 19°,USL 內區正面暖光,R02,LX1
+18,1/38,ETC Source Four Leko 19°,USL 內區正面冷光,L201,LX1
+19,1/39,Fresnel 1000W (Moonlight),DSR 逆光/頂光 Backlight,R21,LX2
+20,1/40,Fresnel 1000W (Moonlight),DSC 逆光/頂光 Backlight,R21,LX2
+21,1/41,Fresnel 1000W (Moonlight),DSL 逆光/頂光 Backlight,R21,LX2
+22,1/42,Fresnel 1000W (Moonlight),CSR 逆光/頂光 Backlight,R54,LX3
+23,1/43,Fresnel 1000W (Moonlight),CS 逆光/頂光 Backlight,R54,LX3
+24,1/44,Fresnel 1000W (Moonlight),CSL 逆光/頂光 Backlight,R54,LX3
+25,1/45,Fresnel 1000W (Filmgear),USR 逆光/頂光 Backlight,R80,LX4
+26,1/46,Fresnel 1000W (Filmgear),USC 逆光/頂光 Backlight,R80,LX4
+27,1/47,Fresnel 1000W (Filmgear),USL 逆光/頂光 Backlight,R80,LX4
+28,1/48,PAR 64 Narrow 1000W,下舞台 包廂側光 (BOX_L),R21,BOX_L
+29,1/49,PAR 64 Narrow 1000W,中舞台 包廂側光 (BOX_L),R21,BOX_L
+30,1/50,PAR 64 Narrow 1000W,下舞台 包廂側光 (BOX_R),R80,BOX_R
+31,1/51,PAR 64 Narrow 1000W,中舞台 包廂側光 (BOX_R),R80,BOX_R
+32,1/52,CYC Light 1000W (單格),天幕紅 (SR),R26,LX5
+33,1/53,CYC Light 1000W (單格),天幕紅 (SL),R26,LX5
+34,1/54,CYC Light 1000W (單格),天幕綠 (SR),R124,LX5
+35,1/55,CYC Light 1000W (單格),天幕綠 (SL),R124,LX5
+36,1/56,CYC Light 1000W (單格),天幕藍 (SR),R80,LX5
+37,1/57,CYC Light 1000W (單格),天幕藍 (SL),R80,LX5
+38,1/58,CYC Light 1000W (單格),天幕琥珀 (SR),R21,LX5
+39,1/59,CYC Light 1000W (單格),天幕琥珀 (SL),R21,LX5
+40,1/60,ETC Source Four Leko 26°,DSC 重點聚光 Special,R02,CW1
+41,,Lycian Superstar 1280 600W LED Followspot,追蹤燈 Follow Spot (手動),N/C,FS_BOOTH

@@ -1,0 +1,202 @@
+{
+  "venueId": "pingtung_experimental_theater",
+  "venueName": "屏東演藝廳【實驗劇場】",
+  "sourceDoc": "02-3 屏東演藝廳 【實驗劇場】技術資料 (113.08.16更新).pdf",
+  "coordinateSystem": {
+    "unit": "meter",
+    "origin": "Blackbox Center Front Reference (0, 0, 0)",
+    "axes": "X: +SL / -SR, Y: +Up, Z: +Audience / -Upstage"
+  },
+  "stage": {
+    "prosceniumWidthM": 13.5,
+    "prosceniumHeightM": 6.5,
+    "stageWidthM": 18.0,
+    "stageDepthM": 15.3,
+    "apronDepthM": 0.0,
+    "stageHeightAboveAudM": 0.0,
+    "gridHeightM": 7.2,
+    "cycZ": -7.5,
+    "cycWidthM": 12.0,
+    "cycHeightM": 6.0
+  },
+  "console": {
+    "model": "ETC Element (40 Faders)",
+    "outputs": 1024,
+    "controllableChannels": 1024,
+    "dmxPorts": 2,
+    "location": "3F 控制室"
+  },
+  "dimmers": {
+    "model": "ETC Sensor / Element 96CH",
+    "voltage": 230,
+    "totalDimmers": 96,
+    "maxWattagePerDimmer": 3300,
+    "connector": "2P+G 3PIN 母插座",
+    "location": "3F 機房"
+  },
+  "positions": [
+    {
+      "id": "CW_1",
+      "name": "3F 貓道 1 區 (觀眾席上方)",
+      "type": "foh_catwalk",
+      "x": 0.0,
+      "z": 4.5,
+      "y": 6.2,
+      "lengthM": 13.5,
+      "maxLoadKg": 300,
+      "circuits": [1, 2, 3, 4, 5, 6]
+    },
+    {
+      "id": "CW_2",
+      "name": "3F 貓道 2 區",
+      "type": "foh_catwalk",
+      "x": 0.0,
+      "z": 1.8,
+      "y": 6.2,
+      "lengthM": 13.5,
+      "maxLoadKg": 300,
+      "circuits": [7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]
+    },
+    {
+      "id": "CW_3",
+      "name": "3F 貓道 3 區 (舞台正中)",
+      "type": "electric_batten",
+      "x": 0.0,
+      "z": -1.2,
+      "y": 6.2,
+      "lengthM": 13.5,
+      "maxLoadKg": 300,
+      "circuits": [19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30]
+    },
+    {
+      "id": "CW_4",
+      "name": "3F 貓道 4 區",
+      "type": "electric_batten",
+      "x": 0.0,
+      "z": -4.0,
+      "y": 6.2,
+      "lengthM": 13.5,
+      "maxLoadKg": 300,
+      "circuits": [31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42]
+    },
+    {
+      "id": "CW_5",
+      "name": "3F 貓道 5 區 (上舞台)",
+      "type": "electric_batten",
+      "x": 0.0,
+      "z": -6.5,
+      "y": 6.2,
+      "lengthM": 13.5,
+      "maxLoadKg": 300,
+      "circuits": [43, 44, 45, 46, 47, 48]
+    },
+    {
+      "id": "WALL_SL",
+      "name": "2F 舞台左牆面迴路 (舞台區 5/6)",
+      "type": "side_boom",
+      "x": 7.5,
+      "z": -2.5,
+      "y": 3.5,
+      "lengthM": 6.0,
+      "maxLoadKg": 150,
+      "circuits": [77, 78, 79, 80, 81, 82, 83, 84]
+    },
+    {
+      "id": "WALL_SR",
+      "name": "2F 舞台右牆面迴路 (舞台區 7/8)",
+      "type": "side_boom",
+      "x": -7.5,
+      "z": -2.5,
+      "y": 3.5,
+      "lengthM": 6.0,
+      "maxLoadKg": 150,
+      "circuits": [85, 86, 87, 88, 89, 90, 91, 92]
+    }
+  ],
+  "inventory": [
+    {
+      "id": "spx_19",
+      "model": "StrandLighting Selecon SPX 19°",
+      "category": "profile",
+      "wattage": 800,
+      "voltage": 230,
+      "beamAngleDeg": 19,
+      "fieldAngleDeg": 19,
+      "weightKg": 7.5,
+      "dmxChannels": 1,
+      "gelFrameSize": "158x158mm",
+      "totalQty": 12,
+      "defaultPosition": "CW_1 / CW_2"
+    },
+    {
+      "id": "spx_26",
+      "model": "StrandLighting Selecon SPX 26°",
+      "category": "profile",
+      "wattage": 800,
+      "voltage": 230,
+      "beamAngleDeg": 26,
+      "fieldAngleDeg": 26,
+      "weightKg": 7.5,
+      "dmxChannels": 1,
+      "gelFrameSize": "158x158mm",
+      "totalQty": 12,
+      "defaultPosition": "CW_2 / CW_3"
+    },
+    {
+      "id": "aurora_fresnel",
+      "model": "Strand Lighting aurora fresnel",
+      "category": "fresnel",
+      "wattage": 1000,
+      "voltage": 230,
+      "beamAngleDeg": 35,
+      "fieldAngleDeg": 55,
+      "weightKg": 6.0,
+      "dmxChannels": 1,
+      "gelFrameSize": "200x200mm",
+      "totalQty": 5,
+      "defaultPosition": "CW_3 / CW_4"
+    },
+    {
+      "id": "cyc_12huifld1",
+      "model": "Strand Lighting 12HUIFLD1 不對稱式天幕燈",
+      "category": "cyc",
+      "wattage": 1000,
+      "voltage": 230,
+      "beamAngleDeg": 70,
+      "fieldAngleDeg": 95,
+      "weightKg": 6.5,
+      "dmxChannels": 1,
+      "gelFrameSize": "標準天幕框",
+      "totalQty": 14,
+      "defaultPosition": "CW_5"
+    },
+    {
+      "id": "moving_spot_16ch",
+      "model": "Moving Head Spot 300W (16CH 外租)",
+      "category": "moving_head",
+      "wattage": 350,
+      "voltage": 220,
+      "beamAngleDeg": 18,
+      "fieldAngleDeg": 24,
+      "weightKg": 16.0,
+      "dmxChannels": 16,
+      "gelFrameSize": "內建色輪",
+      "totalQty": 0,
+      "defaultPosition": "外租"
+    },
+    {
+      "id": "led_wash_12ch",
+      "model": "LED Wash Moving Head (12CH 外租)",
+      "category": "led_wash",
+      "wattage": 250,
+      "voltage": 220,
+      "beamAngleDeg": 30,
+      "fieldAngleDeg": 45,
+      "weightKg": 10.5,
+      "dmxChannels": 12,
+      "gelFrameSize": "RGBW 混色",
+      "totalQty": 0,
+      "defaultPosition": "外租"
+    }
+  ]
+}
